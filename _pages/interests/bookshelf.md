@@ -10,6 +10,7 @@ Books I've read. I tend to gravitate toward memoirs, and fiction. You can also f
 
 ## 2026
 
+- The Midnight Library - Matt Haig
 - Kitchen Confidential - Anthony Bourdain
 - Metamorphosis - Franz Kafka
 - Only Dull People Are Brilliant at Breakfast - Oscar Wilde
