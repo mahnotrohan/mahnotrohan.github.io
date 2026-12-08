@@ -1,0 +1,332 @@
+---
+title: "Muscle Atlas"
+date: 2026-12-08
+permalink: /artefacts/muscle-atlas/
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#222222"><meta name="description" content="Explore muscles on front and back body maps, with 54 movement patterns and example exercises."><title>Muscle Atlas</title><style>*{box-sizing:border-box}html{color-scheme:dark;font:16px/1.45 system-ui,-apple-system,sans-serif;background:#222222;color:#f2efea}body{margin:0}main{height:100dvh;position:relative;overflow:hidden}#stage{position:absolute;inset:0 calc(clamp(280px,27vw,410px) + 3vw) 0 0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,40px);padding:10px}
+figure{margin:0;min-width:0;width:min(45%,39dvh);text-align:center}figure svg{display:block;width:100%;height:auto;overflow:visible}figcaption{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:#b8b4ac;margin-top:4px}
+.outline{stroke-width:2px;vector-effect:non-scaling-stroke}.area{stroke:#222222;stroke-width:6px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;fill:#464646}.primary{fill:url(#primary)}.secondary{fill:#6B4A38}.region{cursor:pointer}.region:focus-visible{outline:2px solid #e2c8a2}
+aside{position:absolute;right:clamp(12px,2vw,40px);top:3vh;bottom:3vh;width:clamp(280px,27vw,410px);padding:clamp(16px,1.65vw,29px);background:#222222;border:1px solid #3d3d3d;border-radius:16px;overflow:auto;scrollbar-width:thin;scrollbar-color:#515151 transparent}header p,.focus p,footer p{color:#bdbbb7;font-size:.88rem;margin:.35rem 0 .85rem}.topline,.label{font-size:.7rem;letter-spacing:.13em;font-weight:650;color:#b8b4ac}.topline{display:flex;align-items:center;gap:8px}.sigil,h1 span{color:#D98B1F}h1{margin:.4rem 0 0;font:500 clamp(2.1rem,3vw,3rem)/1.08 Georgia,serif;letter-spacing:-.045em}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}.controls{display:flex;align-items:center;justify-content:space-between;gap:4px;border-block:1px solid #3d3d3d;padding:12px 0;margin:16px 0}.controls strong{font-size:.9rem}.controls button{border:1px solid #66615a;border-radius:6px;background:transparent;padding:6px 12px;font-size:.85rem}.focus{padding:6px 0 12px;margin-bottom:12px}.focus h2{font-size:1.2rem;margin:4px 0}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:.78rem;color:#ccc8c0}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:12px;height:12px;border-radius:50%;background:#bf4a17}.legend span+span i{background:#6B4A38}
+select,.search{width:100%;border:1px solid #494949;border-radius:7px;background:#222222}select{padding:9px 6px;margin:5px 0 10px;font-weight:600;font-size:.9rem}.search{display:flex;align-items:center;gap:8px;padding:6px 10px}.search input{width:100%;border:0;background:transparent;font-size:.85rem;min-width:0}.group,.muscle,.all,.result{display:flex;align-items:baseline;gap:8px;text-align:left;border:0;background:none;width:100%;border-radius:4px}.group,.all,.result{padding:10px 4px;font-size:.88rem}.branch{border-bottom:1px solid #3d3d3d}.num{color:#aaa49d;font:normal .72rem ui-monospace,monospace}.muscle{padding:6px 6px 6px 15px;color:#c7c2bd;font-size:.83rem}.active,.active .num{color:#e9a462}.group:after{content:'+';margin-left:auto}.group.open:after{content:'−'}.children{padding-bottom:7px}.all{font-weight:600}.result{display:block}.result small{display:block;color:#aaa49d}.empty,footer{font-size:.8rem;color:#b8b4ac}footer{margin-top:20px}button:hover,summary:hover{color:#edb285}:focus-visible{outline:2px solid #d98b1f;outline-offset:2px}
+@media(max-width:850px){#stage{right:42%}aside{width:42%;right:0;top:0;bottom:0;border-radius:0;border-width:0 0 0 1px;padding:14px}}@media(max-width:500px){aside{width:46%;padding:12px 9px}#stage{right:46%;gap:3px;padding:2px}figure{width:49%}.controls{flex-wrap:wrap}h1{font-size:1.9rem}.topline,.label{font-size:.6rem}.muscle{padding-left:5px}.num{font-size:.64rem}.group,.all,.result{font-size:.8rem}.group,.muscle{gap:4px}select,.search input{font-size:.78rem}}
+
+@media(max-width:600px) and (orientation:portrait){#stage{flex-direction:column;gap:4px}figure{width:min(90%,18dvh)}figcaption{margin:0;font-size:.65rem}}
+.atlas-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #444;padding-bottom:12px;margin-bottom:16px}.atlas-head h1{font-size:1.6rem;margin:0}.atlas-head button{font-size:.8rem;border:1px solid #4b4b4b;background:transparent;border-radius:5px;padding:6px 9px}.focus h2{font-size:clamp(1.65rem,2.8vw,2.6rem);line-height:1.12;margin:5px 0}.focus{margin:0 0 5px}.focus #members{color:#e1dcd4}#browse{padding-bottom:14px}#patterns h3,#patterns h4{margin:0 0 8px}#patterns h3{font-size:1.1rem}#patterns h4{margin-top:18px;font-size:.91rem}.pattern-row{border-bottom:1px solid #414141;padding:8px 0}.pattern-row summary{display:flex;align-items:baseline;gap:8px;font-size:.93rem;list-style:none;cursor:pointer}.pattern-row summary::-webkit-details-marker{display:none}.pattern-row summary:after{content:'+';margin-left:auto;color:#a8a39e}.pattern-row[open] summary:after{content:'−'}.pattern-row[open]{border-top:2px solid #d98b1f}.pattern-row p{font-size:.83rem;margin:7px 0;color:#c3beb8}.pattern-row strong{color:#eee9df}.pattern-row .num{white-space:nowrap}
+</style></head>
+<body><main><section id="stage" aria-label="Interactive muscle maps"><figure><svg id="front-map" viewBox="-147 -15 294 705" role="group" aria-label="Front muscle map"></svg><figcaption>Front</figcaption></figure><figure><svg id="back-map" viewBox="-147 -15 294 705" role="group" aria-label="Back muscle map"></svg><figcaption>Back</figcaption></figure></section>
+<aside><header class="atlas-head"><h1>Muscle atlas<span>.</span></h1><button id="browse-toggle" aria-expanded="false" aria-controls="browse">Browse muscles</button></header>
+<section id="browse" hidden><label class="label" for="movement">MOVEMENT SUPERGROUP</label><select id="movement"></select>
+<label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Find a muscle or group" aria-label="Find a muscle or group"></label>
+<div id="tree" aria-label="Numbered muscle hierarchy"></div>
+</section>
+<section class="focus"><span class="label" id="focus-kind"></span><h2 id="focusName"></h2><p id="members"></p><p id="action"></p></section>
+<section id="patterns" aria-label="Movement types"></section>
+<footer><details><summary>About the map</summary><p>Choose a movement to see its muscle groups. Select a muscle to highlight its group’s region. For deep muscles, the map shows their approximate location.</p><p>Orange marks the main focus. In the supergroup overview, brown marks supporting groups. Movement rows use their own numbering and list examples from the movement guide. The emphasis can vary by exercise.</p></details></footer></aside></main>
+<script>
+// Each entry contains a movement, its muscle groups, and the structures within each group.
+// View angles in degrees bring the selected anatomical region into view.
+const atlasGroups = [
+["Upper-body push","Chest, shoulders and triceps work together during a press.",0,[
+["Chest","Brings the upper arm across the body during a chest press.",0,"Pectoralis major"],
+["Shoulders","The front and middle deltoid fibers help raise the upper arm during pressing.",20,"Deltoid"],
+["Elbow extensors","Straighten the elbow as the hands push away.",160,"Triceps brachii"],
+["Shoulder blade movers","Move the shoulder blade around the rib cage as you reach forward.",50,"Serratus anterior"]]],
+["Upper-body pull","The back and arms pull a load toward the body while the hands maintain their grip.",180,[
+["Back and lats","Draw the upper arm down and back.",180,"Latissimus dorsi|Teres major"],
+["Shoulder blade retractors","Draw the shoulder blades toward the spine during a row.",180,"Trapezius|Rhomboid major|Rhomboid minor"],
+["Rear shoulders","The rear deltoid fibers help draw the upper arm backward.",155,"Deltoid"],
+["Elbow flexors","Bend the elbow during rows and curls.",10,"Biceps brachii|Brachialis|Brachioradialis"],
+["Grip and finger flexors","Bend the fingers to hold a handle or bar.",0,"Flexor digitorum profundus|Flexor digitorum superficialis"]]],
+["Lower-body push","The quadriceps straighten the knees while the glutes and adductors extend the hips.",0,[
+["Quadriceps","The four quadriceps muscles straighten the knee.",0,"Rectus femoris|Vastus lateralis|Vastus medialis|Vastus intermedius"],
+["Glutes","Extend the hip as you stand up.",180,"Gluteus maximus"],
+["Inner thigh","The posterior part of adductor magnus assists hip extension.",150,"Adductor magnus"]]],
+["Hip extension and knee bending","Bridges and hinges train hip extension. Curls train knee bending.",180,[
+["Glutes","Extend the hips during a bridge or hinge.",180,"Gluteus maximus"],
+["Hamstrings","Bend the knee and assist hip extension. Only the long head of biceps femoris crosses the hip.",180,"Biceps femoris|Semitendinosus|Semimembranosus"],
+["Spinal extensors","Help hold the trunk steady as you hinge at the hips.",180,"Iliocostalis|Longissimus|Spinalis"]]],
+["Hip control and balance","Hip muscles control the thigh and steady the pelvis during single-leg stance.",25,[
+["Hip abductors","Move the thigh outward and help keep the pelvis level.",110,"Gluteus medius|Gluteus minimus"],
+["Hip adductors","Draw the thigh toward the body's midline.",0,"Adductor longus|Adductor brevis|Adductor magnus|Gracilis|Pectineus"],
+["Hip flexors","Lift the thigh toward the trunk during a march.",0,"Iliacus|Psoas major"],
+["Deep hip rotators","Help rotate the thigh and stabilize the hip joint.",180,"Piriformis|Obturator internus"]]],
+["Lower leg and foot","Ankle and foot muscles lift the heel, clear the toes and steady each step.",150,[
+["Calves","Point the foot and raise the heel during push-off.",180,"Gastrocnemius|Soleus"],
+["Front of the shin","Lift the foot or toes as the leg swings forward.",0,"Tibialis anterior|Extensor digitorum longus|Extensor hallucis longus"],
+["Ankle and arch stabilizers","Control foot position and help support the arch.",80,"Tibialis posterior|Fibularis longus|Fibularis brevis"],
+["Small foot muscles","Control the toes and support the arch during weight bearing.",35,"Abductor hallucis|Flexor digitorum brevis"]]],
+["Trunk and core","The abdominal wall and spinal stabilizers help control the trunk during planks and carries.",0,[
+["Front abdominal wall","Flexes the trunk and helps brace the abdomen.",0,"Rectus abdominis"],
+["Side and deep abdominal wall","Brace the abdomen and help control trunk rotation.",45,"External oblique|Internal oblique|Transversus abdominis"],
+["Lower back stabilizers","Steady the lumbar spine and help control side bending.",180,"Quadratus lumborum|Multifidus"],
+["Breathing and pelvic support","Coordinate with the abdominal wall during breathing and bracing.",0,"Diaphragm|Puborectalis"]]],
+["Shoulder rotation and stability","The four rotator cuff muscles center the upper arm in the shoulder socket.",160,[
+["External rotators","Turn the upper arm outward.",180,"Infraspinatus|Teres minor"],
+["Internal rotator","Turns the upper arm inward.",0,"Subscapularis"],
+["Arm elevation and joint support","Helps lift the arm out to the side and stabilizes the shoulder.",175,"Supraspinatus"]]]
+];
+
+</script><script>
+const movementPatterns = [
+  {"id": "1.1", "name": "Horizontal push", "muscles": ["Pectoralis major", "Anterior deltoid", "Triceps brachii", "Serratus anterior (when scapular movement is allowed)"], "examples": "Push-up, bench press, chest press"},
+  {"id": "1.2", "name": "Vertical push", "muscles": ["Anterior deltoid", "Lateral deltoid", "Triceps brachii", "Serratus anterior", "Trapezius"], "examples": "Overhead press, shoulder press"},
+  {"id": "1.3", "name": "Shoulder flexion", "muscles": ["Anterior deltoid", "Pectoralis major (clavicular fibers)"], "examples": "Front raise"},
+  {"id": "1.4", "name": "Shoulder abduction", "muscles": ["Lateral deltoid", "Supraspinatus"], "examples": "Lateral raise, scaption raise"},
+  {"id": "1.5", "name": "Horizontal shoulder adduction", "muscles": ["Pectoralis major", "Anterior deltoid"], "examples": "Chest fly, cable crossover"},
+  {"id": "1.6", "name": "Elbow extension", "muscles": ["Triceps brachii"], "examples": "Triceps pushdown, overhead triceps extension"},
+  {"id": "1.7", "name": "Scapular protraction", "muscles": ["Serratus anterior"], "examples": "Push-up plus, serratus punch"},
+  {"id": "1.8", "name": "Scapular upward rotation", "muscles": ["Serratus anterior", "Upper trapezius", "Lower trapezius"], "examples": "Wall slide, landmine press"},
+  {"id": "2.1", "name": "Horizontal pull", "muscles": ["Latissimus dorsi", "Teres major", "Middle trapezius", "Rhomboid major", "Rhomboid minor", "Posterior deltoid", "Biceps brachii", "Brachialis", "Brachioradialis"], "examples": "Seated row, dumbbell row, inverted row"},
+  {"id": "2.2", "name": "Vertical pull", "muscles": ["Latissimus dorsi", "Teres major", "Biceps brachii", "Brachialis", "Brachioradialis", "Trapezius", "Rhomboids"], "examples": "Pull-up, chin-up, lat pulldown"},
+  {"id": "2.3", "name": "Shoulder extension", "muscles": ["Latissimus dorsi", "Teres major", "Posterior deltoid", "Triceps brachii (long head)"], "examples": "Straight-arm pulldown, pullover"},
+  {"id": "2.4", "name": "Horizontal shoulder abduction", "muscles": ["Posterior deltoid", "Middle trapezius", "Rhomboid major", "Rhomboid minor"], "examples": "Reverse fly, face pull"},
+  {"id": "2.5", "name": "Scapular retraction", "muscles": ["Middle trapezius", "Rhomboid major", "Rhomboid minor"], "examples": "Band pull-apart, scapular row"},
+  {"id": "2.6", "name": "Scapular elevation", "muscles": ["Upper trapezius"], "examples": "Shoulder shrug"},
+  {"id": "2.7", "name": "Scapular depression", "muscles": ["Lower trapezius", "Latissimus dorsi (with the arms fixed)"], "examples": "Scapular pull-up, straight-arm scapular depression"},
+  {"id": "2.8", "name": "Elbow flexion", "muscles": ["Biceps brachii", "Brachialis", "Brachioradialis"], "examples": "Biceps curl, hammer curl, reverse curl"},
+  {"id": "2.9", "name": "Forearm supination", "muscles": ["Biceps brachii"], "examples": "Resisted supination, supinating dumbbell curl"},
+  {"id": "2.10", "name": "Grip and finger flexion", "muscles": ["Flexor digitorum profundus", "Flexor digitorum superficialis"], "examples": "Farmer's carry, dead hang, hand gripper"},
+  {"id": "3.1", "name": "Bilateral knee-dominant movement", "muscles": ["Rectus femoris", "Vastus lateralis", "Vastus medialis", "Vastus intermedius", "Gluteus maximus", "Adductor magnus"], "examples": "Squat, leg press, sit-to-stand"},
+  {"id": "3.2", "name": "Unilateral knee-dominant movement", "muscles": ["Rectus femoris", "Vastus lateralis", "Vastus medialis", "Vastus intermedius", "Gluteus maximus", "Gluteus medius", "Gluteus minimus", "Adductor magnus"], "examples": "Step-up, lunge, split squat, step-down"},
+  {"id": "3.3", "name": "Isolated knee extension", "muscles": ["Rectus femoris", "Vastus lateralis", "Vastus medialis", "Vastus intermedius"], "examples": "Leg extension, terminal knee extension, quad set"},
+  {"id": "4.1", "name": "Hip hinge", "muscles": ["Gluteus maximus", "Biceps femoris (long head)", "Semitendinosus", "Semimembranosus", "Adductor magnus (posterior portion)", "Iliocostalis", "Longissimus", "Spinalis"], "examples": "Deadlift, Romanian deadlift, good morning"},
+  {"id": "4.2", "name": "Horizontal hip extension", "muscles": ["Gluteus maximus", "Biceps femoris (long head)", "Semitendinosus", "Semimembranosus"], "examples": "Glute bridge, hip thrust"},
+  {"id": "4.3", "name": "Isolated knee flexion", "muscles": ["Biceps femoris (both heads)", "Semitendinosus", "Semimembranosus", "Gastrocnemius (assists)", "Gracilis (assists)"], "examples": "Hamstring curl, sliding leg curl, Nordic curl"},
+  {"id": "4.4", "name": "Spinal extension", "muscles": ["Iliocostalis", "Longissimus", "Spinalis", "Multifidus"], "examples": "Back extension, controlled trunk extension"},
+  {"id": "5.1", "name": "Hip abduction", "muscles": ["Gluteus medius", "Gluteus minimus"], "examples": "Side-lying leg raise, cable hip abduction, lateral band walk"},
+  {"id": "5.2", "name": "Hip adduction", "muscles": ["Adductor longus", "Adductor brevis", "Adductor magnus", "Gracilis", "Pectineus"], "examples": "Copenhagen plank, adductor machine, adductor squeeze"},
+  {"id": "5.3", "name": "Hip flexion", "muscles": ["Iliacus", "Psoas major", "Rectus femoris", "Pectineus"], "examples": "Resisted march, seated knee raise, hanging knee raise"},
+  {"id": "5.4", "name": "Hip external rotation", "muscles": ["Piriformis", "Obturator internus", "Gluteus maximus", "Gluteus medius (posterior fibers)"], "examples": "Clamshell, resisted hip external rotation"},
+  {"id": "5.5", "name": "Hip internal rotation", "muscles": ["Gluteus minimus", "Gluteus medius (anterior fibers)"], "examples": "Seated resisted hip internal rotation"},
+  {"id": "5.6", "name": "Pelvic stabilization", "muscles": ["Gluteus medius", "Gluteus minimus", "Gluteus maximus", "Quadratus lumborum", "Hip adductors", "Deep hip rotators"], "examples": "Single-leg balance, hip hike, single-leg Romanian deadlift"},
+  {"id": "6.1", "name": "Ankle plantarflexion — straight knee", "muscles": ["Gastrocnemius", "Soleus"], "examples": "Standing calf raise"},
+  {"id": "6.2", "name": "Ankle plantarflexion — bent knee", "muscles": ["Soleus (emphasized)", "Gastrocnemius"], "examples": "Seated calf raise, bent-knee calf raise"},
+  {"id": "6.3", "name": "Ankle dorsiflexion", "muscles": ["Tibialis anterior", "Extensor digitorum longus", "Extensor hallucis longus"], "examples": "Tibialis raise, banded dorsiflexion, heel walk"},
+  {"id": "6.4", "name": "Ankle inversion", "muscles": ["Tibialis posterior", "Tibialis anterior"], "examples": "Banded ankle inversion"},
+  {"id": "6.5", "name": "Ankle eversion", "muscles": ["Fibularis longus", "Fibularis brevis"], "examples": "Banded ankle eversion"},
+  {"id": "6.6", "name": "Toe flexion", "muscles": ["Flexor digitorum brevis"], "examples": "Towel scrunch, resisted toe curl"},
+  {"id": "6.7", "name": "Toe extension", "muscles": ["Extensor digitorum longus", "Extensor hallucis longus"], "examples": "Resisted toe extension, big-toe raise"},
+  {"id": "6.8", "name": "Foot arch stabilization", "muscles": ["Abductor hallucis", "Flexor digitorum brevis", "Tibialis posterior", "Fibularis longus"], "examples": "Short-foot exercise, toe spreading"},
+  {"id": "6.9", "name": "Ankle stabilization", "muscles": ["Gastrocnemius", "Soleus", "Tibialis anterior", "Tibialis posterior", "Fibularis longus", "Fibularis brevis", "Intrinsic foot muscles"], "examples": "Single-leg balance, controlled multidirectional reaches"},
+  {"id": "7.1", "name": "Trunk flexion", "muscles": ["Rectus abdominis", "External oblique", "Internal oblique"], "examples": "Crunch, cable crunch, reverse crunch"},
+  {"id": "7.2", "name": "Trunk lateral flexion", "muscles": ["Quadratus lumborum", "External oblique", "Internal oblique"], "examples": "Dumbbell side bend"},
+  {"id": "7.3", "name": "Trunk rotation", "muscles": ["External oblique", "Internal oblique", "Multifidus"], "examples": "Cable woodchop, controlled trunk rotation"},
+  {"id": "7.4", "name": "Anti-extension", "muscles": ["Rectus abdominis", "Transversus abdominis", "External oblique", "Internal oblique"], "examples": "Plank, dead bug, ab-wheel rollout"},
+  {"id": "7.5", "name": "Anti-flexion", "muscles": ["Iliocostalis", "Longissimus", "Spinalis", "Multifidus"], "examples": "Front-loaded carry, deadlift hold"},
+  {"id": "7.6", "name": "Anti-rotation", "muscles": ["External oblique", "Internal oblique", "Transversus abdominis", "Multifidus"], "examples": "Pallof press, bird dog"},
+  {"id": "7.7", "name": "Anti-lateral flexion", "muscles": ["Quadratus lumborum", "External oblique", "Internal oblique", "Transversus abdominis"], "examples": "Side plank, suitcase carry"},
+  {"id": "7.8", "name": "Spinal stabilization", "muscles": ["Multifidus", "Transversus abdominis", "Erector spinae", "Quadratus lumborum"], "examples": "Bird dog, dead bug"},
+  {"id": "7.9", "name": "Abdominal bracing and pressure regulation", "muscles": ["Transversus abdominis", "Diaphragm", "Rectus abdominis", "Internal oblique", "External oblique", "Pelvic floor muscles"], "examples": "Abdominal bracing, coordinated breathing under load"},
+  {"id": "7.10", "name": "Respiratory muscle training", "muscles": ["Diaphragm"], "examples": "Diaphragmatic breathing, resisted inspiratory training"},
+  {"id": "7.11", "name": "Pelvic floor control", "muscles": ["Puborectalis", "Other pelvic floor muscles"], "examples": "Pelvic floor contraction and relaxation training, when indicated"},
+  {"id": "8.1", "name": "Shoulder external rotation", "muscles": ["Infraspinatus", "Teres minor", "Posterior deltoid (assists)"], "examples": "Banded external rotation, side-lying external rotation"},
+  {"id": "8.2", "name": "Shoulder internal rotation", "muscles": ["Subscapularis", "Pectoralis major", "Latissimus dorsi", "Teres major", "Anterior deltoid"], "examples": "Banded internal rotation, cable internal rotation"},
+  {"id": "8.3", "name": "Glenohumeral joint stabilization", "muscles": ["Supraspinatus", "Infraspinatus", "Teres minor", "Subscapularis"], "examples": "Rhythmic stabilization, ball-on-wall stabilization, resisted shoulder holds"}
+];
+
+</script><script>
+// Preserve the guide's fiber, head and role qualifiers in the displayed names.
+const familyNames = {
+  'rhomboids': ['rhomboid major','rhomboid minor'],
+  'erector spinae': ['iliocostalis','longissimus','spinalis'],
+  'hip adductors': ['adductor longus','adductor brevis','adductor magnus','gracilis','pectineus'],
+  'deep hip rotators': ['piriformis','obturator internus'],
+  'intrinsic foot muscles': ['abductor hallucis','flexor digitorum brevis'],
+  'pelvic floor muscles': ['puborectalis']
+};
+function matchesAnatomy(label, muscle, group){
+  const key=label.split(' (')[0].toLowerCase();
+  if(key.endsWith(' deltoid')) return muscle.key==='deltoid' && (key==='posterior deltoid')===(group.id==='2.3');
+  if(key.endsWith(' trapezius')) return muscle.key==='trapezius';
+  return key===muscle.key || !!familyNames[key]?.includes(muscle.key);
+}
+function matchingPatterns(group, muscle){
+  const members=muscle?[muscle]:group.muscles;
+  const rows=[];
+  for(const pattern of movementPatterns){
+    const matching=pattern.muscles.filter(label=>members.some(m=>matchesAnatomy(label,m,group)));
+    if(!matching.length)continue;
+    const wholeGroup=members.every(m=>matching.some(label=>matchesAnatomy(label,m,group)));
+    rows.push({pattern,matching,wholeGroup});
+  }
+  return rows;
+}
+function element(tag, value, cls){
+  const el=document.createElement(tag);
+  if(value) el.textContent=value;
+  if(cls) el.className=cls;
+  return el;
+}
+function patternRow(row,open){
+  const {pattern,matching}=row;
+  const details=element('details',null,'pattern-row');
+  details.open=open;
+  const summary=element('summary');
+  summary.append(element('span',pattern.id,'num'),element('span',pattern.name));
+  details.append(summary);
+  const muscles=element('p'),examples=element('p');
+  muscles.append(element('strong','Muscles in focus '),document.createTextNode(matching.join(' · ')));
+  examples.append(element('strong','Examples '),document.createTextNode(pattern.examples));
+  details.append(muscles,examples);
+  return details;
+}
+function renderPatterns(group,muscle){
+  const panel=$('#patterns');panel.replaceChildren();
+  if(!group){
+    panel.append(element('p','Select a muscle group on either figure or in Browse muscles to see its movement types.'));
+    return;
+  }
+  const rows=matchingPatterns(group,muscle);
+  const shared=rows.filter(row=>row.wholeGroup),partial=rows.filter(row=>!row.wholeGroup);
+  panel.append(element('h3','Movement types'));
+  const main=shared.length?shared:partial;
+  main.forEach((row,i)=>panel.append(patternRow(row,i===0)));
+  if(shared.length && partial.length){
+    panel.append(element('h4','Individual muscle contributions'));
+    partial.forEach(row=>panel.append(patternRow(row,false)));
+  }
+}
+
+</script><script>
+// Coordinates describe the figure's right half. A <use> mirrors each group so
+// both sides share one path, one selection, and the same six-pixel seam.
+const outline = 'M 17 71 C 16 77 16 84 21 89 C 29 95 44 98 54 102 Q 78 108 84 131 Q 89 148 88 167 Q 91 195 99 220 Q 104 235 105 251 Q 108 279 119 310 C 120 319 121 327 123 335 Q 125 340 123 346 L 120 356 Q 118 362 114 366 Q 112 369 109 369 Q 107 369 107 366 Q 106 361 109 357 L 114 351 Q 117 347 115 341 Q 114 337 113 337 L 112 345 Q 111 349 109 349 Q 106 349 106 345 L 107 332 Q 108 325 105 321 Q 103 318 99 306 L 82 269 Q 74 251 76 235 Q 74 219 66 195 L 61 174 Q 54 200 52 217 Q 49 242 56 265 Q 68 294 67 319 Q 68 358 62 396 L 53 449 Q 50 468 54 488 Q 60 517 55 546 L 43 616 Q 41 637 45 646 L 53 657 Q 58 670 50 673 Q 38 678 24 673 Q 18 672 18 665 L 19 644 Q 21 632 19 615 L 13 548 Q 10 514 15 489 Q 19 464 13 439 L 6 371 Q 3 343 3 322 Q 3 316 0 316';
+const head = {
+  "front": "M 0 -4.68 C 16 -4.68 26 4.33 27 17.84 C 29 29.55 26 45.77 23 58.39 C 21 68.3 18 75.5 11 79.11 Q 6 82.71 0 82.71",
+  "back": "M 0 -2.5 C 16 -2.5 26 6.25 27 19.38 C 29 30.75 26 46.5 23 58.75 C 21 66.63 18 73.63 12 77.13 Q 6 80.63 0 80.63"
+};
+const regions = {
+ front: [
+ ['1.2','Deltoid',[[51,105],[68,110],[79,123],[85,144],[85,156],[74,153],[64,141],[58,127],[41,115]]],
+ ['1.1','Pectoralis major',[[0,115],[16,108],[37,106],[51,105],[41,115],[58,127],[64,141],[61,159],[50,171],[26,176],[0,172]]],
+ ['2.4','Elbow flexors',[[64,141],[74,153],[85,156],[86,174],[95,210],[94,222],[85,227],[77,213],[68,184],[61,159]]],
+ ['2.5','Grip and finger flexors',[[85,227],[94,222],[101,236],[105,261],[115,304],[112,315],[104,307],[86,269],[77,245],[77,236]]],
+ ['1.4','Serratus anterior',[[50,171],[61,159],[55,184],[51,205],[41,214],[34,204],[35,187]]],
+ ['7.1','Rectus abdominis',[[0,172],[26,176],[35,187],[34,204],[29,230],[24,253],[20,268],[8,288],[0,293]]],
+ ['7.2','Abdominal obliques',[[34,204],[41,214],[51,205],[50,231],[51,252],[41,263],[20,276],[20,268],[24,253],[29,230]]],
+ ['5.3','Hip flexors',[[51,252],[55,270],[59,284],[45,292],[30,305],[15,292],[20,276],[41,263]]],
+ ['3.1','Quadriceps',[[59,284],[63,304],[64,334],[61,370],[53,421],[47,447],[38,457],[27,450],[24,432],[28,390],[31,355],[30,324],[30,305],[45,292]]],
+ ['5.2','Hip adductors',[[15,292],[30,305],[30,324],[31,355],[28,390],[24,432],[17,415],[11,372],[7,334],[5,317]]],
+ ['6.2','Front of shin',[[26,479],[39,472],[47,485],[42,520],[36,551],[32,592],[29,625],[24,633],[20,608],[16,549],[15,513],[18,492]]],
+ ['6.3','Ankle and arch stabilizers',[[39,472],[47,467],[52,486],[55,510],[52,545],[44,581],[38,616],[32,632],[29,625],[32,592],[36,551],[42,520],[47,485]]],
+ ['6.4','Small foot muscles',[[23,647],[33,642],[42,649],[50,661],[49,670],[36,671],[21,668]]]
+ ],
+ back: [
+ ['2.2','Shoulder blade retractors',[[0,91],[16,93],[42,103],[54,106],[48,116],[36,125],[28,143],[15,161],[0,180]]],
+ ['2.3','Rear deltoid',[[54,106],[69,112],[80,126],[85,146],[84,157],[73,152],[62,139],[48,125],[48,116]]],
+ ['1.3','Triceps brachii',[[62,139],[73,152],[84,157],[87,181],[96,214],[92,227],[83,223],[74,204],[65,174],[60,155]]],
+ ['2.5','Forearm region',[[83,223],[92,227],[96,214],[102,239],[105,265],[115,305],[111,315],[102,301],[85,263],[77,243],[77,231]]],
+ ['2.1','Back and lats',[[48,116],[48,125],[62,139],[60,155],[54,187],[50,215],[47,233],[31,250],[18,258],[13,243],[17,210],[15,183],[15,161],[28,143],[36,125]]],
+ ['4.3','Spinal extensors',[[0,180],[15,161],[15,183],[17,210],[13,243],[18,258],[9,268],[0,270]]],
+ ['7.3','Lower back stabilizers',[[0,270],[9,268],[18,258],[31,250],[47,233],[52,250],[54,263],[42,276],[21,280],[0,287]]],
+ ['5.1','Hip abductors',[[54,263],[61,278],[64,297],[50,292],[36,283],[21,280],[42,276]]],
+ ['4.1','Glutes',[[0,287],[21,280],[36,283],[50,292],[64,297],[65,311],[59,324],[44,335],[23,341],[10,332],[3,316]]],
+ ['4.2','Hamstrings',[[10,332],[23,341],[44,335],[59,324],[65,311],[64,350],[59,390],[51,434],[45,451],[34,457],[22,447],[17,424],[11,374]]],
+ ['6.1','Calves',[[19,476],[31,469],[46,470],[53,490],[55,517],[51,539],[43,562],[36,586],[31,614],[26,620],[21,593],[17,559],[14,530],[15,503]]],
+ ['6.4','Small foot muscles',[[23,647],[34,644],[44,650],[51,664],[47,671],[31,672],[21,668]]]
+ ]
+};
+// Deep structures share a surface region with the tissue above them.
+// These insets replace that region only while its deep group is selected.
+const deepAreas = {
+ '8.1':['back','2.1',[[26,139],[37,125],[47,121],[59,140],[55,151],[34,157],[20,157]]],
+ '8.2':['front','1.1',[[29,122],[44,115],[56,124],[60,141],[49,149],[34,149],[26,139]]],
+ '8.3':['back','2.2',[[24,111],[39,106],[52,111],[59,119],[47,123],[31,124],[19,120]]],
+ '5.4':['back','4.1',[[9,291],[28,285],[46,290],[58,301],[49,308],[29,306],[13,301]]],
+ 'diaphragm':['front','7.1',[[0,178],[15,176],[29,181],[35,190],[29,198],[17,191],[0,189]]],
+ 'puborectalis':['front','5.3',[[0,298],[9,291],[17,293],[16,302],[7,311],[0,312]]]
+};
+function roundedPath(points){
+ const q=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),r=Math.min(7,d*.28)/d;return [a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r].map(x=>+x.toFixed(2)).join(' ')};
+ return points.map((p,i)=>{const prev=points[(i+points.length-1)%points.length],next=points[(i+1)%points.length];return (i?'L':'M')+q(p,prev)+' Q'+p.join(' ')+' '+q(p,next)}).join(' ')+' Z';
+}
+
+</script><script>
+const $=s=>document.querySelector(s);
+const movements=atlasGroups.map(([name,action,angle,groups],i)=>({
+ name,action,angle,id:String(i+1),groups:groups.map(([name,action,angle,names],j)=>({
+ name,action,angle,id:`${i+1}.${j+1}`,muscles:names.split('|').map((name,k)=>({name,key:name.toLowerCase(),angle,action,id:`${i+1}.${j+1}.${k+1}`}))
+ }))}));
+let state={movement:0,group:-1,muscle:-1},expanded=-1;
+const indexed=[];
+movements.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.id+' · '+s.name;$('#movement').append(o);
+ s.groups.forEach((g,j)=>{indexed.push({i,j,k:-1,item:g});g.muscles.forEach((m,k)=>indexed.push({i,j,k,item:m}))})});
+function button(cls,item,fn,pressed){const b=document.createElement('button');b.className=cls+(pressed?' active':'');b.setAttribute('aria-pressed',String(!!pressed));const no=document.createElement('span');no.className='num';no.textContent=item.id;const t=document.createElement('span');t.textContent=item.name;b.append(no,t);b.onclick=fn;return b}
+function tree(){const el=$('#tree');el.replaceChildren();const term=$('#query').value.trim().toLowerCase();const {movement:i,group:j,muscle:k}=state;const s=movements[i];
+ if(term){const hits=indexed.filter(({item})=>item.name.toLowerCase().includes(term)||item.id===term);
+ if(!hits.length){const p=document.createElement('p');p.className='empty';p.textContent='No matching muscles or groups.';el.append(p)}
+ hits.forEach(r=>{const b=button('result',r.item,()=>select(r.i,r.j,r.k),r.i===i&&r.j===j&&r.k===k);const sub=document.createElement('small');sub.textContent=movements[r.i].name;b.append(sub);el.append(b)});return}
+ el.append(button('all',{id:s.id,name:'All muscles in this movement'},()=>select(i),j===-1));
+ s.groups.forEach((g,idx)=>{const div=document.createElement('div');div.className='branch';const open=expanded===idx;
+ const b=button('group'+(open?' open':''),g,()=>{if(open&&j===idx&&k===-1){expanded=-1;tree()}else select(i,idx)},j===idx&&k===-1);b.setAttribute('aria-expanded',open);div.append(b);
+ if(open){const children=document.createElement('div');children.className='children';g.muscles.forEach((m,n)=>children.append(button('muscle',m,()=>select(i,idx,n),j===idx&&k===n)));div.append(children)}el.append(div)});
+}
+const aliases={'3.2':'4.1','3.3':'5.2'};
+const canonical=id=>aliases[id]??id;
+const primary=[['1.1'],['2.1','2.2'],['3.1','4.1'],['4.1','4.2'],['5.1','5.2','5.3','5.4'],['6.1','6.2'],['7.1','7.2'],['8.1','8.2','8.3']];
+const groupById=new Map(movements.flatMap(s=>s.groups.map(g=>[g.id,g])));
+const ns='http://www.w3.org/2000/svg';
+function node(tag,attrs,parent){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.append(el);return el}
+function areas(view){
+ const {movement:i,group:j,muscle:k}=state;
+ const s=movements[i],group=s.groups[j],muscle=group?.muscles[k];
+ const result=regions[view].map(([id,name,points])=>({id,name,points}));
+ const active=group?[group]:s.groups;
+ for(const g of active){
+   const insets=g.id==='7.4'?(muscle?[muscle.key]:['diaphragm','puborectalis']):[g.id];
+   const matched=insets.map(id=>deepAreas[id]).filter(v=>v?.[0]===view);
+   if(!matched.length)continue;
+   for(const [,covered] of matched){const n=result.findIndex(r=>r.id===covered);if(n>=0)result.splice(n,1)}
+   result.push({id:g.id,name:g.name,points:matched[0][2],extra:matched.slice(1).map(v=>v[2])});
+ }
+ return result;
+}
+function renderMap(side){
+ const {movement:i,group:j,muscle:k}=state,s=movements[i],g=s.groups[j],m=g?.muscles[k];
+ const svg=$('#'+side+'-map');svg.replaceChildren();svg.setAttribute('aria-label',side+' muscle map');
+ if(side==='front'){
+   const defs=node('defs',{},svg),grad=node('radialGradient',{id:'primary',cx:'50%',cy:'50%',r:'50%'},defs);
+   node('stop',{offset:'0%','stop-color':'#D98B1F'},grad);node('stop',{offset:'100%','stop-color':'#BF4A17'},grad);
+ }
+ const body=node('g',{fill:'none',stroke:'#3D3D3D','stroke-linejoin':'round','stroke-linecap':'round'},svg);
+ for(const transform of ['', 'scale(-1 1)']){
+   node('path',{d:outline,transform,class:'outline'},body);
+   node('path',{d:head[side],transform,class:'outline'},body);
+ }
+ for(const r of areas(side)){
+   const related=s.groups.find(group=>canonical(group.id)===r.id);
+   const regionGroup=related??groupById.get(r.id);
+   const selectedGroup=g&&canonical(g.id)===r.id;
+   const emphasis=selectedGroup||(!g&&primary[i].includes(r.id))?'primary':(!g&&related)?'secondary':'neutral';
+   const existingId=selectedGroup&&m?m.id:regionGroup.id;
+   const parent=node('g',{role:'button',tabindex:'0','aria-label':regionGroup.name,'aria-pressed':String(!!selectedGroup),class:'region'},svg);
+   node('title',{},parent).textContent=regionGroup.name;
+   const path=node('path',{id:document.getElementById(existingId)?side+'-'+existingId:existingId,'data-selection-id':existingId,'data-group-id':regionGroup.id,'data-muscle-ids':regionGroup.muscles.map(x=>x.id).join(' '),'data-muscle-keys':regionGroup.muscles.flatMap(x=>x.key==='deltoid'?(r.id==='1.2'?['deltoid','deltoid front','deltoid middle']:['deltoid','deltoid rear']):[x.key]).join('|'),class:'area '+emphasis,d:[r.points,...(r.extra??[])].map(roundedPath).join(' ')},parent);
+   node('use',{href:'#'+path.id,transform:'scale(-1 1)','aria-hidden':'true'},parent);
+   const choose=()=>{const ref=indexed.find(h=>h.k===-1&&h.item===regionGroup);select(ref.i,ref.j);svg.querySelector('[data-group-id="'+regionGroup.id+'"]')?.parentElement.focus()};
+   parent.onclick=choose;parent.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}};
+ }
+}
+function select(i,j=-1,k=-1){
+ state={movement:i,group:j,muscle:k};expanded=j;$('#query').value='';$('#movement').value=i;
+ const s=movements[i],g=s.groups[j],m=g?.muscles[k],item=m??g??s;
+ $('#focus-kind').textContent=m?'INDIVIDUAL MUSCLE':g?'MUSCLE GROUP':'SUPERGROUP';
+ $('#members').textContent=m?g.name:(g?g.muscles.map(member=>member.name).join(' · '):'');
+ if(g && !$('#browse').hidden){
+   $('#browse').hidden=true;$('#browse-toggle').setAttribute('aria-expanded','false');
+   $('#browse-toggle').focus();
+ }
+ if(g)$('aside').scrollTop=0;
+ renderPatterns(g,m);
+ $('#focusName').textContent=item.name;$('#action').textContent=item.action;
+ $('#back-map').replaceChildren();renderMap('front');renderMap('back');tree();
+}
+$('#movement').onchange=e=>select(Number(e.target.value));$('#query').oninput=tree;
+$('#browse-toggle').onclick=()=>{
+ const browse=$('#browse');browse.hidden=!browse.hidden;
+ $('#browse-toggle').setAttribute('aria-expanded',String(!browse.hidden));
+};
+select(5,0);
+
+</script></body></html>
